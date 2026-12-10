@@ -1,5 +1,6 @@
 const SwipeGameCard = document.querySelector('#SwipeGameCard');
 const SwipeGameBody = document.querySelector('#SwipeGameBody');
+const SwipeGameResults = document.querySelector('#SwipeGameResults');
 
 const biasesAndStereotypes = [
   { example: "Mensen met een accent worden minder competent geacht.", type: "vooroordeel" },
@@ -57,6 +58,13 @@ const score = gameResults.reduce((acc, value) => {
 
     // temporary display in console
     console.log(score)
+
+    SwipeGameResults.innerHTML = Object.entries(score).map(([key, value]) => `
+        <tr>
+            <th>${key}</th>
+            <td>${value}</td>
+        </tr>
+        `).join('')
 }
 
 const checkAwnser = (cardQuestion, awnser) => {
