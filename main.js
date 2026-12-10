@@ -70,7 +70,13 @@ const releaseCard = () => {
     document.removeEventListener('mouseup', releaseCard);
 
     if (Math.abs(offsetPx) > 300) {
-        gameResults.push(checkAwnser(SwipeGameBody.textContent, offsetPx > 0 ? "vooroordeel" : "stereotype"))
+        const isCorrect = checkAwnser(SwipeGameBody.textContent, offsetPx > 0 ? "vooroordeel" : "stereotype")
+        gameResults.push(isCorrect)
+
+        if (isCorrect) {
+            confetti();
+        }
+
         setCardGame();
     }
 
